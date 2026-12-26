@@ -1,0 +1,53 @@
+@media (max-width: 380px) {
+  .app-title { font-size: 20px; }
+  .app-main { padding: 10px; gap: 10px; }
+  .search-section, .form-section, .list-section, .calculator-section { padding: 12px; }
+  .stat-value { font-size: 15px; }
+  .calc-result-value { font-size: 20px; }
+  .op-btn { font-size: 18px; height: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+  .tool-btn { min-width: 44px; font-size: 14px; }
+}
+
+@media (min-width: 600px) {
+  .app { max-width: 600px; }
+  .app-title { font-size: 26px; }
+  .stat-value { font-size: 19px; }
+  .calc-result-value { font-size: 28px; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .app-header { padding: 10px 20px; }
+  .app-subtitle { display: none; }
+  .calc-items { max-height: 120px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f3f4f6; --text-soft: #d1d5db; --text-muted: #9ca3af;
+    --bg: #111827; --surface: #1f2937;
+    --border: #374151; --border-strong: #4b5563;
+    --primary-light: #312e81;
+    --success-light: #064e3b;
+    --danger-light: #7f1d1d;
+    --warning-light: #78350f;
+    --info-light: #1e3a8a;
+  }
+  .cat-Umum { background: #374151; color: #d1d5db; }
+  .cat-Makanan { background: #78350f; color: #fcd34d; }
+  .cat-Minuman { background: #1e3a8a; color: #93c5fd; }
+  .cat-Peralatan { background: #4c1d95; color: #c4b5fd; }
+  .cat-Elektronik { background: #064e3b; color: #6ee7b7; }
+  .cat-Pakaian { background: #831843; color: #f9a8d4; }
+  .cat-Lainnya { background: #312e81; color: #a5b4fc; }
+  .toast { background: #f3f4f6; color: #111827; }
+  .calc-result { background: linear-gradient(135deg, #064e3b 0%, #065f46 100%); }
+  .calc-result-value { color: #fff; }
+}
+
+@supports (padding: max(0px)) {
+  .app-header { padding-top: max(20px, var(--safe-top)); }
+  .app-main { padding-bottom: max(14px, var(--safe-bottom)); }
+  .toast { bottom: max(20px, var(--safe-bottom)); }
+  .modal-footer { padding-bottom: max(12px, var(--safe-bottom)); }
+}

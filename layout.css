@@ -1,0 +1,65 @@
+.app {
+  max-width: 560px; margin: 0 auto;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;
+  background: var(--bg);
+}
+
+.app-header {
+  padding: calc(20px + var(--safe-top)) 20px 20px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: #fff;
+  position: sticky; top: 0; z-index: 10;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+
+.header-content { text-align: center; }
+.app-title { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 2px; }
+.app-subtitle { font-size: 13px; opacity: 0.9; }
+
+.pin-settings-btn {
+  position: absolute; right: 16px; top: 50%;
+  transform: translateY(calc(-50% + calc(var(--safe-top) / 2)));
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+.pin-settings-btn:active { background: rgba(255,255,255,0.3); }
+
+.app-main {
+  flex: 1; display: flex; flex-direction: column;
+  gap: 14px; padding: 14px;
+  padding-bottom: calc(14px + var(--safe-bottom));
+}
+
+.search-section, .form-section, .list-section, .stats-section {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 14px; box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.list-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px; gap: 8px;
+}
+.list-header-right { display: flex; gap: 6px; align-items: center; }
+.list-title { font-size: 17px; font-weight: 700; color: var(--text); }
+.list-count {
+  font-size: 12px; font-weight: 600;
+  color: var(--primary); background: var(--primary-light);
+  padding: 4px 10px; border-radius: 999px;
+}
+.checklist-badge {
+  font-size: 12px; font-weight: 600;
+  color: var(--success); background: var(--success-light);
+  padding: 4px 10px; border-radius: 999px;
+  display: flex; align-items: center; gap: 4px;
+}
+.stats-section {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  background: transparent; border: none; box-shadow: none; padding: 0;
+}
