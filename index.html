@@ -1,1 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Daftar Barang</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="forms.css">
+  <link rel="stylesheet" href="list.css">
+  <link rel="stylesheet" href="cards.css">
+  <link rel="stylesheet" href="calculator.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="trash.css">
+  <link rel="stylesheet" href="pin.css">
+  <link rel="stylesheet" href="toast.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <!-- PIN LOCK SCREEN -->
+  <div id="pinScreen" class="pin-screen hidden">
+    <div class="pin-content">
+      <div class="pin-icon">🔒</div>
+      <h2 class="pin-title">Aplikasi Terkunci</h2>
+      <p class="pin-subtitle" id="pinSubtitle">Masukkan PIN untuk membuka</p>
+      <div class="pin-display" id="pinDisplay">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div class="pin-keypad">
+        <button class="pin-key" data-key="1">1</button>
+        <button class="pin-key" data-key="2">2</button>
+        <button class="pin-key" data-key="3">3</button>
+        <button class="pin-key" data-key="4">4</button>
+        <button class="pin-key" data-key="5">5</button>
+        <button class="pin-key" data-key="6">6</button>
+        <button class="pin-key" data-key="7">7</button>
+        <button class="pin-key" data-key="8">8</button>
+        <button class="pin-key" data-key="9">9</button>
+        <button class="pin-key pin-action" id="pinClear">⌫</button>
+        <button class="pin-key" data-key="0">0</button>
+        <button class="pin-key pin-action" id="pinCancel">✕</button>
+      </div>
+    </div>
+  </div>
 
+  <div class="app">
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-title">📦 Daftar Barang</h1>
+        <p class="app-subtitle">Kelola barang & harga dengan mudah</p>
+      </div>
+      <button id="pinSettingsBtn" class="pin-settings-btn" title="Pengaturan PIN">🔒</button>
+    </header>
+
+    <main class="app-main">
+      <!-- SEARCH -->
+      <section class="search-section">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input 
+            type="search" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Cari nama barang..." 
+            autocomplete="off" 
+            inputmode="search"
+          >
+          <button id="clearSearch" class="clear-btn hidden" aria-label="Hapus pencarian">✕</button>
+        </div>
+      </section>
+
+      <!-- TOOLS -->
+      <section class="tools-section">
+        <button class="tool-btn" id="sortBtn" title="Urutkan">↕️</button>
+        <button class="tool-btn" id="categoryFilterBtn" title="Filter Kategori">🏷️</button>
+        <button class="tool-btn" id="backupBtn" title="Backup">⬇️</button>
+        <button class="tool-btn" id="restoreBtn" title="Restore">⬆️</button>
+        <button class="tool-btn tool-btn-danger" id="trashBtn" title="Sampah">
+          🗑️ <span class="tool-badge hidden" id="trashBadge">0</span>
+        </button>
+        <button class="tool-btn tool-btn-danger" id="clearAllBtn" title="Hapus Semua">⚠️</button>
+        <input type="file" id="restoreFile" accept=".json" class="hidden">
+      </section>
+
+      <!-- SORT DROPDOWN -->
+      <div id="sortDropdown" class="sort-dropdown hidden">
+        <button class="sort-option active" data-sort="default">📋 Default (Terbaru)</button>
+        <button class="sort-option" data-sort="name-asc">🔤 Nama (A-Z)</button>
+        <button class="sort-option" data-sort="name-desc">🔤 Nama (Z-A)</button>
+        <button class="sort-option" data-sort="price-asc">💰 Harga Termurah</button>
+        <button class="sort-option" data-sort="price-desc">💰 Harga Termahal</button>
+      </div>
+
+      <!-- CATEGORY DROPDOWN -->
+      <div id="categoryDropdown" class="sort-dropdown hidden">
+        <button class="sort-option active" data-category="all">📂 Semua Kategori</button>
+        <button class="sort-option" data-category="Umum">⚪ Umum</button>
+        <button class="sort-option" data-category="Makanan">🍔 Makanan</button>
+        <button class="sort-option" data-category="Minuman">🥤 Minuman</button>
+        <button class="sort-option" data-category="Peralatan">🔧 Peralatan</button>
+        <button class="sort-option" data-category="Elektronik">📱 Elektronik</button>
+        <button class="sort-option" data-category="Pakaian">👕 Pakaian</button>
+        <button class="sort-option" data-category="Lainnya">📦 Lainnya</button>
+      </div>
+
+      <!-- FORM -->
+      <section class="form-section">
+        <form id="itemForm" class="item-form" autocomplete="off" novalidate>
+          <div class="form-header">
+            <h2 class="form-title" id="formTitle">Tambah Barang</h2>
+            <button type="button" id="cancelEditBtn" class="btn-cancel hidden">✕ Batal</button>
+          </div>
+
+          <div class="form-group">
+            <label for="itemName" class="form-label">Nama Barang</label>
+            <input 
+              type="text" 
+              id="itemName" 
+              class="form-input" 
+              placeholder="Contoh: Indomie Goreng" 
+              inputmode="text"
+            >
+          </div>
+
+          <div class="form-row">
+            <div class="form-group form-group-half">
+              <label for="itemPrice" class="form-label">Harga (Rp)</label>
+              <input 
+                type="text" 
+                id="itemPrice" 
+                class="form-input" 
+                placeholder="3500" 
+                inputmode="numeric"
+              >
+            </div>
+            <div class="form-group form-group-half">
+              <label for="itemCategory" class="form-label">Kategori</label>
+              <select id="itemCategory" class="form-input form-select">
+                <option value="Umum">⚪ Umum</option>
+                <option value="Makanan">🍔 Makanan</option>
+                <option value="Minuman">🥤 Minuman</option>
+                <option value="Peralatan">🔧 Peralatan</option>
+                <option value="Elektronik">📱 Elektronik</option>
+                <option value="Pakaian">👕 Pakaian</option>
+                <option value="Lainnya">📦 Lainnya</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" id="submitBtn" class="btn btn-primary">
+            <span class="btn-icon">＋</span>
+            <span id="submitText">Tambah Barang</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- LIST -->
+      <section class="list-section">
+        <div class="list-header">
+          <h2 class="list-title">Daftar Barang</h2>
+          <div class="list-header-right">
+            <span class="checklist-badge hidden" id="checklistBadge">✓ <span id="checklistCount">0</span></span>
+            <span class="list-count" id="itemCount">0 barang</span>
+          </div>
+        </div>
+
+        <ul id="itemsList" class="items-list"></ul>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p class="empty-title">Belum ada barang</p>
+          <p class="empty-sub">Tambahkan barang pertamamu di atas</p>
+        </div>
+
+        <div id="noResults" class="empty-state hidden">
+          <div class="empty-icon">🔍</div>
+          <p class="empty-title">Tidak ditemukan</p>
+          <p class="empty-sub">Coba kata kunci lain</p>
+        </div>
+      </section>
+
+      <!-- CALCULATOR -->
+      <section id="calculatorSection" class="calculator-section hidden">
+        <div class="calc-header">
+          <h2 class="calc-title">🧮 Kalkulator</h2>
+          <button id="clearChecklist" class="btn-clear-all" aria-label="Hapus semua checklist">🗑 Hapus Semua</button>
+        </div>
+        <div class="calc-items" id="calcItems"></div>
+        <div class="calc-operators">
+          <button class="op-btn active" data-op="+">＋</button>
+          <button class="op-btn" data-op="-">−</button>
+          <button class="op-btn" data-op="*">×</button>
+          <button class="op-btn" data-op="/">÷</button>
+        </div>
+        <button id="calculateBtn" class="btn btn-calculate">
+          <span class="btn-icon">＝</span>
+          <span>Hitung</span>
+        </button>
+        <div id="calcResult" class="calc-result hidden">
+          <div class="calc-result-label">Hasil</div>
+          <div class="calc-result-value" id="calcResultValue">Rp 0</div>
+          <div class="calc-result-formula" id="calcResultFormula"></div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="stats-section">
+        <div class="stat-card">
+          <div class="stat-icon">📦</div>
+          <div class="stat-value" id="totalItems">0</div>
+          <div class="stat-label">Total Barang</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-value" id="totalValue">Rp 0</div>
+          <div class="stat-label">Total Nilai</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- TRASH MODAL -->
+  <div id="trashModal" class="modal hidden">
+    <div class="modal-overlay" data-close="trash"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">🗑️ Sampah</h2>
+        <button class="modal-close" data-close="trash">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul id="trashList" class="trash-list"></ul>
+        <div id="trashEmpty" class="empty-state">
+          <div class="empty-icon">🗑️</div>
+          <p class="empty-title">Sampah kosong</p>
+          <p class="empty-sub">Barang yang dihapus akan muncul di sini</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="emptyTrashBtn" class="btn btn-danger">🗑 Kosongkan Sampah</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN SETTINGS MODAL -->
+  <div id="pinModal" class="modal hidden">
+    <div class="modal-overlay" data-close="pin"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">🔒 Pengaturan PIN</h2>
+        <button class="modal-close" data-close="pin">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="pin-toggle-row">
+          <span>Aktifkan PIN</span>
+          <label class="switch">
+            <input type="checkbox" id="pinToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div id="pinSetupArea" class="pin-setup-area hidden">
+          <p class="pin-info">PIN harus 4-6 digit angka</p>
+          <input 
+            type="password" 
+            id="pinInput" 
+            class="form-input" 
+            placeholder="Masukkan PIN baru" 
+            inputmode="numeric" 
+            maxlength="6"
+            pattern="[0-9]*"
+          >
+          <button id="savePinBtn" class="btn btn-primary">💾 Simpan PIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- SCRIPTS -->
+  <script src="utils.js"></script>
+  <script src="storage.js"></script>
+  <script src="search.js"></script>
+  <script src="category.js"></script>
+  <script src="sort.js"></script>
+  <script src="favorite.js"></script>
+  <script src="trash.js"></script>
+  <script src="backup.js"></script>
+  <script src="pin.js"></script>
+  <script src="checklist.js"></script>
+  <script src="form.js"></script>
+  <script src="render.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
